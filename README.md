@@ -71,6 +71,28 @@ and the environment. The resolver still accepts a `stateDir` for other callers.
 
 A malformed `auth.json` is skipped.
 
+## Dependencies
+
+### Dependency: `@four-bytes/opencode-plugin-lib`
+
+This library is **not published to npm** (the registry returns `404`). It is
+consumed straight from GitHub, pinned to a tag:
+
+```json
+"@four-bytes/opencode-plugin-lib": "github:four-bytes/four-opencode-plugin-lib#v0.15.0"
+```
+
+Installing this package therefore requires **read access to the
+`four-bytes/four-opencode-plugin-lib` repository** — a public repo needs no
+credentials, but a private one requires a configured GitHub token for Bun to
+resolve the dependency.
+
+The pinned tag is treated as **immutable**: never move or delete `v0.15.0`.
+Consumers pin that exact tag, so re-tagging or removing it breaks their
+lockfiles and makes installs non-reproducible. To upgrade, bump the pin in
+`package.json` and regenerate `bun.lock` (`bun install`), then commit both files
+together.
+
 ## Contributing
 
 PRs welcome!
