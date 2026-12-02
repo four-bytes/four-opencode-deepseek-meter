@@ -3,7 +3,7 @@
 /** @jsxImportSource @opentui/solid */
 import { createEffect, createMemo, createSignal, onMount } from "solid-js";
 import { Plugin } from "@opencode/plugin/tui";
-import { statusThemeFromOpencode } from "@four-bytes/opencode-plugin-lib/tui-components-v2";
+import { statusThemeFromOpencode } from "@four-bytes/opencode-plugin-lib";
 import { balanceView } from "./balance.js";
 import type { BalanceResponse, BalanceTone } from "./balance.js";
 import { findDeepSeekKey, opencodeDataDir } from "./key-resolver.js";

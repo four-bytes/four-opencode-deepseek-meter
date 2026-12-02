@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-12-02
+- chore: import `statusThemeFromOpencode()` from the `@four-bytes/opencode-plugin-lib`
+  root instead of the `./tui-components-v2` subpath, which the lib removes in 0.16.0
+  (the v2 bundle caused `No renderer found` in go-meter; the v1 virtual-id bundle
+  works under V2). Only the pure function is used, and the root exports it.
+- chore: bump the lib pin `#v0.15.0` → `#v0.15.1`
+- chore: the TUI bundle no longer pulls a JSX runtime out of the lib
+
 ## 0.3.0 — 2026-12-02
 - feat: resolve sidebar colours through `statusThemeFromOpencode()` from
   `@four-bytes/opencode-plugin-lib/tui-components-v2` (v0.15.0) instead of reading
