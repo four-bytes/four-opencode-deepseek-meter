@@ -1,6 +1,6 @@
 {
   "name": "@four-bytes/four-opencode-deepseek-meter",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "opencode Plugin: shows DeepSeek API balance in the TUI sidebar",
   "license": "Apache-2.0",
   "type": "module",
@@ -32,12 +32,19 @@
   },
   "dependencies": {
     "@opencode-ai/plugin": "^1.4.3",
-    "@opencode/plugin": "2.4.3",
-    "@opentui/solid": "^0.4.5",
-    "solid-js": "^1.9.12"
+    "@opencode/plugin": "2.4.3"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
   },
   "devDependencies": {
+    "@opencode/theme": "2.4.3",
+    "@opentui/core": "0.9.9",
+    "@opentui/solid": "0.9.9",
     "@types/bun": "~1.3.14",
+    "solid-js": "1.9.17",
     "typescript": "^6.0.3"
   }
 }

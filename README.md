@@ -16,7 +16,14 @@ DeepSeek API has usage-based billing. This TUI sidebar shows your balance in rea
 opencode plugin @four-bytes/four-opencode-deepseek-meter -g
 ```
 
-Or manually:
+Or manually — OpenCode V2:
+
+```json
+// ~/.config/opencode/cli.json
+{ "plugins": ["/home/user/four-opencode-deepseek-meter"] }
+```
+
+OpenCode V1 (server part only; the sidebar needs V2):
 
 ```json
 // ~/.config/opencode/tui.json
@@ -37,6 +44,10 @@ Restart opencode.
 
 Auto-refreshes after each assistant message (min 10s interval).
 
+Requires the OpenCode **V2** TUI API (`@opencode/plugin/tui`). The TUI entry
+uses `@opentui/core` / `@opentui/solid` `>= 0.8` as peer dependencies; the
+devDependencies pin `0.9.9`, the version OpenCode 2.4.3 ships.
+
 Status messages: `NO KEY` (no key found), `KEY ERROR <code>` (a key file exists but cannot be read, e.g. `EACCES`), `INVALID KEY` (rejected by DeepSeek), `API <status>` (other API errors).
 
 ## Configuration
@@ -44,9 +55,12 @@ Status messages: `NO KEY` (no key found), `KEY ERROR <code>` (a key file exists 
 No config file needed. The API key is taken from the first source that has one:
 
 1. `auth.json` in the opencode data dir — `$XDG_DATA_HOME/opencode/auth.json`, default `~/.local/share/opencode/auth.json` (written by `opencode auth login`)
-2. `auth.json` in the opencode state dir (fallback)
-3. `~/.secrets/deepseek-key` (plain text file)
-4. Environment variable `DEEPSEEK_API_KEY`
+2. `~/.secrets/deepseek-key` (plain text file)
+3. Environment variable `DEEPSEEK_API_KEY`
+
+The V1 TUI had a second `auth.json` fallback in the opencode state dir. The V2
+TUI context exposes no state path, so the sidebar uses the data dir, `~/.secrets`
+and the environment. The resolver still accepts a `stateDir` for other callers.
 
 A malformed `auth.json` is skipped.
 
