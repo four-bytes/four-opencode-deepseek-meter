@@ -49,7 +49,8 @@ uses `@opentui/core` / `@opentui/solid` `>= 0.8` as peer dependencies; the
 devDependencies pin `0.9.9`, the version OpenCode 2.4.3 ships.
 
 Colours come from the shared theme adapter
-`statusThemeFromOpencode()` (`@four-bytes/opencode-plugin-lib/tui-components-v2`):
+`statusThemeFromOpencode()`, imported from the `@four-bytes/opencode-plugin-lib`
+package root:
 it resolves both the V1 flat tokens and the V2 nested tokens
 (`text.feedback.*.base`, `text.muted`, `hue.accent[500]`) to hex strings, so the
 row follows the active theme without reading tokens by hand. The row keeps its
@@ -79,7 +80,7 @@ This library is **not published to npm** (the registry returns `404`). It is
 consumed straight from GitHub, pinned to a tag:
 
 ```json
-"@four-bytes/opencode-plugin-lib": "github:four-bytes/four-opencode-plugin-lib#v0.15.0"
+"@four-bytes/opencode-plugin-lib": "github:four-bytes/four-opencode-plugin-lib#v0.15.1"
 ```
 
 Installing this package therefore requires **read access to the
@@ -87,7 +88,7 @@ Installing this package therefore requires **read access to the
 credentials, but a private one requires a configured GitHub token for Bun to
 resolve the dependency.
 
-The pinned tag is treated as **immutable**: never move or delete `v0.15.0`.
+The pinned tag is treated as **immutable**: never move or delete `v0.15.1`.
 Consumers pin that exact tag, so re-tagging or removing it breaks their
 lockfiles and makes installs non-reproducible. To upgrade, bump the pin in
 `package.json` and regenerate `bun.lock` (`bun install`), then commit both files
