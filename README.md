@@ -48,6 +48,13 @@ Requires the OpenCode **V2** TUI API (`@opencode/plugin/tui`). The TUI entry
 uses `@opentui/core` / `@opentui/solid` `>= 0.8` as peer dependencies; the
 devDependencies pin `0.9.9`, the version OpenCode 2.4.3 ships.
 
+Colours come from the shared theme adapter
+`statusThemeFromOpencode()` (`@four-bytes/opencode-plugin-lib/tui-components-v2`):
+it resolves both the V1 flat tokens and the V2 nested tokens
+(`text.feedback.*.base`, `text.muted`, `hue.accent[500]`) to hex strings, so the
+row follows the active theme without reading tokens by hand. The row keeps its
+own layout — a balance has no percentage, so no meter component is involved.
+
 Status messages: `NO KEY` (no key found), `KEY ERROR <code>` (a key file exists but cannot be read, e.g. `EACCES`), `INVALID KEY` (rejected by DeepSeek), `API <status>` (other API errors).
 
 ## Configuration

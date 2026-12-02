@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+- feat: resolve sidebar colours through `statusThemeFromOpencode()` from
+  `@four-bytes/opencode-plugin-lib/tui-components-v2` (v0.15.0) instead of reading
+  `context.theme` tokens by hand — one adapter covers both host APIs (V1 flat
+  `success`/`warning`/`textMuted`/`accent`, V2 nested `text.feedback.*.base`,
+  `text.muted`, `hue.accent[500]`) and yields hex strings ready for `<text fg=…>`
+- chore: the balance row keeps its own layout; no meter/percentage component is
+  used, because a balance has no percentage to meter
+
 ## 0.2.0 — 2026-12-02
 - feat: port the TUI sidebar to the OpenCode **V2** TUI API (`@opencode/plugin/tui`):
   `Plugin.define({ id, setup })`, `context.ui.slot({ append: "sidebar.content" })`,

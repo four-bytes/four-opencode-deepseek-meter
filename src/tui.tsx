@@ -3,6 +3,7 @@
 /** @jsxImportSource @opentui/solid */
 import { createEffect, createMemo, createSignal, onMount } from "solid-js";
 import { Plugin } from "@opencode/plugin/tui";
+import { statusThemeFromOpencode } from "@four-bytes/opencode-plugin-lib/tui-components-v2";
 import { balanceView } from "./balance.js";
 import type { BalanceResponse, BalanceTone } from "./balance.js";
 import { findDeepSeekKey, opencodeDataDir } from "./key-resolver.js";
@@ -15,22 +16,26 @@ const MIN_REFRESH_INTERVAL_MS = 10_000;
 type Tone = BalanceTone | "muted" | "error";
 
 function DeepseekView(props: { context: Plugin.Context; sessionID?: string }) {
-  const theme = () => props.context.theme;
+  // One shared adapter for both host APIs: V1 flat tokens and V2 nested tokens
+  // (`text.feedback.*.base`, `text.muted`, `border.base`, `hue.accent[500]`)
+  // resolve to the same hex strings `<text fg=…>` wants. The row has no
+  // percentage, so only the theme is borrowed — the layout stays local.
+  const palette = () => statusThemeFromOpencode(props.context.theme);
 
   const [status, setStatus] = createSignal("loading...");
   const [tone, setTone] = createSignal<Tone>("muted");
 
   const statusColor = () => {
-    const tokens = theme();
+    const colours = palette();
     switch (tone()) {
       case "error":
-        return tokens.text.feedback.error.base;
+        return colours.error;
       case "warning":
-        return tokens.text.feedback.warning.base;
+        return colours.warn;
       case "success":
-        return tokens.text.feedback.success.base;
+        return colours.ok;
       default:
-        return tokens.text.muted;
+        return colours.muted;
     }
   };
 
@@ -106,7 +111,7 @@ function DeepseekView(props: { context: Plugin.Context; sessionID?: string }) {
   return (
     <box width="100%" flexDirection="column">
       <box flexDirection="row" justifyContent="space-between" width="100%">
-        <text fg={theme().hue.accent[500]}>
+        <text fg={palette().accent}>
           <b>DEEPSEEK</b>
         </text>
         <text fg={statusColor()}>{status()}</text>

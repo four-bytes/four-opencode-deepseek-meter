@@ -1,6 +1,6 @@
 {
   "name": "@four-bytes/four-opencode-deepseek-meter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "opencode Plugin: shows DeepSeek API balance in the TUI sidebar",
   "license": "Apache-2.0",
   "type": "module",
@@ -31,6 +31,7 @@
     }
   },
   "dependencies": {
+    "@four-bytes/opencode-plugin-lib": "github:four-bytes/four-opencode-plugin-lib#v0.15.0",
     "@opencode-ai/plugin": "^1.4.3",
     "@opencode/plugin": "2.4.3"
   },
