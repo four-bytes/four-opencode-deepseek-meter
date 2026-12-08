@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2 — V1 sidebar restored (#125)
+- feat: dual `tui` export — the module ships a V1 TUI plugin
+  (`api.slots.register`, `sidebar_content`, order 60) next to the V2 `setup`, so
+  OpenCode 1.x loads the sidebar from `tui.json` again
+- feat: one host adapter (`DeepseekHost` / `hostFromV1`) feeds both generations
+  into the shared `statusThemeFromOpencode()` colour resolution
+- feat: V1 exposes no session/message API, so the row refreshes on mount and
+  every 10s (throttled; timer cleared when the slot is disposed)
+- chore: `@opencode-ai/plugin` `^1.4.3` → `^1.16.0` for the V1 TUI types behind
+  `./tui`
+
 ## 0.3.1 — 2026-12-02
 - chore: import `statusThemeFromOpencode()` from the `@four-bytes/opencode-plugin-lib`
   root instead of the `./tui-components-v2` subpath, which the lib removes in 0.16.0
