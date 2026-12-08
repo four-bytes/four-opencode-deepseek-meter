@@ -23,7 +23,7 @@ Or manually — OpenCode V2:
 { "plugins": ["/home/user/four-opencode-deepseek-meter"] }
 ```
 
-OpenCode V1 (server part only; the sidebar needs V2):
+OpenCode V1 (the sidebar is loaded from `tui.json`):
 
 ```json
 // ~/.config/opencode/tui.json
@@ -42,11 +42,13 @@ Restart opencode.
 └──────────────────────┘
 ```
 
-Auto-refreshes after each assistant message (min 10s interval).
+Refreshes after each assistant message (min 10s interval) on V2; V1 has no
+session/message API, so the row refreshes on mount and every 10s.
 
-Requires the OpenCode **V2** TUI API (`@opencode/plugin/tui`). The TUI entry
-uses `@opentui/core` / `@opentui/solid` `>= 0.8` as peer dependencies; the
-devDependencies pin `0.9.9`, the version OpenCode 2.4.3 ships.
+Both host generations load the sidebar from the same `./tui` entry: V1 from
+`tui.json`, V2 from `cli.json`. The entry uses `@opentui/core` /
+`@opentui/solid` `>= 0.8` as peer dependencies; the devDependencies pin
+`0.9.9`, the version OpenCode 2.4.3 ships.
 
 Colours come from the shared theme adapter
 `statusThemeFromOpencode()`, imported from the `@four-bytes/opencode-plugin-lib`
