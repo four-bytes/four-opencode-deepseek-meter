@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- chore: dependency updates (#23): `@opencode-ai/plugin` `^1.16.0` → `^1.19.6`,
+  `@opencode/plugin` and `@opencode/theme` `2.4.3` → `2.6.7`
+- chore: `overrides` with minimum versions for `browserslist`, `cross-spawn`,
+  `parse5`, `toml` and `zod`; they apply to this repository's own install only
+- chore: `tar` stays on 7.x — 8.x no longer returns the streams that its caller
+  `pacote` (via `@opencode/plugin`) uses; this plugin does not call that code
+- chore: neutral wording in the header of `scripts/live-check-43.sh`
+
 ## 0.3.2 — V1 sidebar restored (#125)
 - feat: dual `tui` export — the module ships a V1 TUI plugin
   (`api.slots.register`, `sidebar_content`, order 60) next to the V2 `setup`, so
