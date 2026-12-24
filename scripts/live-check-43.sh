@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Live check for issue #41 / PR #43 — one default export serving OpenCode V1 (1.19.6) and V2 (2.4.3).
-# Read-only: it never reads or writes ~/.config/opencode or ~/.personal-config and makes no network request.
+# Read-only: it never reads or writes any user configuration and makes no network request.
 #
 #   bash scripts/live-check-43.sh
 set -euo pipefail
