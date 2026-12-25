@@ -15,7 +15,7 @@ export interface V2TuiContext {
   readonly ui: {
     slot(claim: {
       append: "sidebar.content";
-      render: (input: { readonly sessionID?: string }) => JSX.Element;
+      render: (input: { readonly sessionID: string }) => JSX.Element;
     }): V2Cleanup;
   };
   readonly data: {

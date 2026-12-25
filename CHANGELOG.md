@@ -2,8 +2,7 @@
 
 ## Unreleased
 
-- chore: dependency updates (#23): `@opencode-ai/plugin` `^1.16.0` → `^1.19.6`,
-  `@opencode/plugin` and `@opencode/theme` `2.4.3` → `2.6.7`
+- chore: dependency updates (#23): `@opencode-ai/plugin` `^1.16.0` → `^1.19.6`
 - chore: `overrides` with minimum versions for `browserslist`, `cross-spawn`,
   `parse5`, `toml` and `zod`; they apply to this repository's own install only
 - chore: removed the now unused `@opencode/theme` development dependency

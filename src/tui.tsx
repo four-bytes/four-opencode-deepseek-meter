@@ -183,7 +183,7 @@ export const v2Plugin: V2Plugin<V2TuiContext> = {
         <DeepseekView
           host={{ theme: context.theme }}
           lastMessage={() => {
-            const m = context.data.session.message.list(input.sessionID ?? "");
+            const m = context.data.session.message.list(input.sessionID);
             return m[m.length - 1];
           }}
         />
