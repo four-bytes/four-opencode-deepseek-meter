@@ -13,7 +13,7 @@ interface RegisteredTool {
 
 /**
  * Minimal V2 setup context: records tool registrations instead of applying them.
- * Mirrors the `ctx.tool.transform` surface from `@opencode/plugin` 2.4.3.
+ * Mirrors the `ctx.tool.transform` surface of the V2 plugin API.
  */
 function v2Harness() {
   const registered: RegisteredTool[] = [];

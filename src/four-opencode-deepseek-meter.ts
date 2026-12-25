@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Four Flames GmbH & Co. KG
 import type { Plugin as V1Plugin } from "@opencode-ai/plugin";
-import { define } from "@opencode/plugin/promise/plugin";
+import type { V2Plugin } from "./v2-types.js";
 
 export const PLUGIN_ID = "four-opencode-deepseek-meter";
 
@@ -12,14 +12,14 @@ const server: V1Plugin = () =>
   });
 
 /**
- * V2 half: `Plugin.define({ id, setup })`. The balance row lives in the separate
+ * V2 half: `{ id, setup }`. The balance row lives in the separate
  * `./tui` entry, so the server setup is a no-op — the same surface V1 gets.
  */
-export function createV2Plugin() {
-  return define({
+export function createV2Plugin(): V2Plugin<unknown> {
+  return {
     id: PLUGIN_ID,
     async setup() {},
-  });
+  };
 }
 
 /**
