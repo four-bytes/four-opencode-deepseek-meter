@@ -2,15 +2,14 @@
 // Copyright (c) 2026 Four Flames GmbH & Co. KG
 /** @jsxImportSource @opentui/solid */
 import { createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
-// Type-only: the V1 TUI module must stay out of the runtime bundle. Only the
-// V2 `Plugin` below is a value import.
+// Type-only: the V1 TUI module must stay out of the runtime bundle.
 import type { TuiPlugin, TuiPluginApi, TuiThemeCurrent } from "@opencode-ai/plugin/tui";
-import { Plugin } from "@opencode/plugin/tui";
 import { statusThemeFromOpencode } from "@four-bytes/opencode-plugin-lib";
 import type { OpencodeThemeColors } from "@four-bytes/opencode-plugin-lib";
 import { balanceView } from "./balance.js";
 import type { BalanceResponse, BalanceTone } from "./balance.js";
 import { findDeepSeekKey, opencodeDataDir } from "./key-resolver.js";
+import type { V2Plugin, V2TuiContext } from "./v2-types.js";
 import os from "node:os";
 import path from "node:path";
 
@@ -23,7 +22,7 @@ type Tone = BalanceTone | "muted" | "error";
 // ── Host adapter ───────────────────────────────────────────
 //
 // Either host's theme surface: V1 `api.theme.current` (flat @opentui RGBA
-// tokens) or V2 `context.theme` (`@opencode/theme` `ResolvedTheme`, nested
+// tokens) or V2 `context.theme` (OpenCode `ResolvedTheme`, nested
 // tokens). plugin-lib's `statusThemeFromOpencode` resolves flat first and
 // nested second, so no per-host colour mapping lives in this file.
 
@@ -175,7 +174,7 @@ const tui: TuiPlugin = (api) => {
 
 // ── V2 entry ───────────────────────────────────────────────
 // `context.ui.slot` with the V2 slot path `sidebar.content`.
-export const v2Plugin = Plugin.define({
+export const v2Plugin: V2Plugin<V2TuiContext> = {
   id: "four-opencode-deepseek-meter",
   setup(context) {
     return context.ui.slot({
@@ -191,7 +190,7 @@ export const v2Plugin = Plugin.define({
       ),
     });
   },
-});
+};
 
 // Dual export: V2 picks `setup`, V1 picks `tui`, both under the same `id`.
 export default { ...v2Plugin, tui };
